@@ -747,10 +747,14 @@ body.cursor-active .cursor-dot {
   gap: 12px;
   align-self: stretch;
   width: min(860px, 100%);
+  max-width: 100%;
+  min-width: 0;
   max-height: min(72svh, 640px);
   margin: 0 auto;
   padding: clamp(14px, 2vw, 22px);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   text-align: left;
   border: 1px solid rgba(246, 214, 146, 0.28);
   border-radius: 20px;
@@ -765,7 +769,23 @@ body.cursor-active .cursor-dot {
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transform: perspective(1200px) rotateX(3deg) rotateY(-4deg);
   transform-style: preserve-3d;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.service-showcase::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.service-showcase > *,
+.showcase-hero > *,
+.quote-banner > *,
+.showcase-lower > *,
+.showcase-contact > *,
+.mini-pricing > *,
+.build-grid > *,
+.service-chips > * {
+  min-width: 0;
 }
 
 .service-showcase::before {
@@ -3774,6 +3794,7 @@ main,
     min-height: calc(100svh - 20px);
     max-height: calc(100svh - 20px);
     border-radius: 14px;
+    grid-template-rows: minmax(0, 1fr) 58px;
   }
 
   .demo-slide {
@@ -3807,28 +3828,67 @@ main,
   }
 
   .demo-slide--services {
-    padding: 58px 10px 12px;
+    padding: 58px 8px 12px;
   }
 
   .service-showcase {
     width: 100%;
-    max-height: min(62svh, 520px);
-    padding: 10px;
+    max-height: min(64svh, 560px);
+    gap: 10px;
+    padding: 9px;
     border-radius: 14px;
     transform: none;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+
+  .service-showcase::-webkit-scrollbar {
+    width: 0;
+    height: 0;
   }
 
   .showcase-hero {
-    padding: 14px;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
   }
 
   .showcase-hero h2 {
-    font-size: clamp(2.1rem, 13vw, 3.4rem);
+    font-size: clamp(2rem, 11vw, 3rem);
+    line-height: 0.9;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .showcase-hero strong {
+    margin: 6px 0 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+  }
+
+  .showcase-hero p:not(.section-kicker) {
+    font-size: 0.86rem;
+    line-height: 1.5;
   }
 
   .showcase-device {
-    min-height: 150px;
+    min-height: 118px;
+    padding: 14px;
+    border-radius: 12px;
     transform: none;
+  }
+
+  .showcase-device b {
+    left: 14px;
+    bottom: 16px;
+    font-size: 1.12rem;
+  }
+
+  .showcase-device i {
+    right: 12px;
+    bottom: 12px;
+    width: 64px;
+    height: 48px;
   }
 
   .service-chips,
@@ -3841,23 +3901,68 @@ main,
   }
 
   .build-grid span {
-    min-height: 52px;
+    min-height: 46px;
+    padding: 9px;
+    font-size: 0.68rem;
   }
 
   .process-mini div {
     grid-template-columns: 1fr;
+    overflow: visible;
   }
 
   .process-mini span {
-    grid-template-columns: 28px 1fr;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
     justify-items: start;
     text-align: left;
+  }
+
+  .service-chips span,
+  .quote-banner,
+  .mini-pricing article,
+  .why-mini,
+  .process-mini,
+  .showcase-contact > div {
+    border-radius: 12px;
+  }
+
+  .service-chips span {
+    min-height: 42px;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
+
+  .quote-banner {
+    padding: 12px;
+  }
+
+  .quote-banner strong {
+    font-size: 1.7rem;
+  }
+
+  .mini-pricing article,
+  .why-mini,
+  .process-mini,
+  .showcase-contact > div {
+    padding: 12px;
+  }
+
+  .mini-pricing strong {
+    font-size: 1.7rem;
+  }
+
+  .showcase-section-title {
+    gap: 8px;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
   }
 
   .demo-popup__controls {
     grid-template-columns: 48px 1fr 48px;
     gap: 10px;
-    padding: 0 14px 14px;
+    padding: 0 14px 10px;
   }
 
   .demo-arrow,
@@ -3964,6 +4069,25 @@ main,
     padding-inline: 12px;
   }
 
+  .demo-slide--services {
+    padding-inline: 6px;
+  }
+
+  .service-showcase {
+    padding: 8px;
+  }
+
+  .showcase-hero h2 {
+    font-size: clamp(1.8rem, 10vw, 2.45rem);
+  }
+
+  .showcase-hero p:not(.section-kicker),
+  .quote-banner p,
+  .process-mini p,
+  .showcase-contact p {
+    font-size: 0.78rem;
+  }
+
   .demo-popup__controls {
     grid-template-columns: 44px 1fr 44px;
   }
@@ -4023,7 +4147,11 @@ main,
   }
 
   .service-showcase {
-    max-height: 58svh;
+    max-height: 56svh;
+  }
+
+  .showcase-device {
+    display: none;
   }
 
   .demo-popup__controls {
