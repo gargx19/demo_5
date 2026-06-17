@@ -738,6 +738,8 @@ body.cursor-active .cursor-dot {
 
 .demo-slide--services {
   align-content: stretch;
+  place-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
   padding: clamp(16px, 3vw, 30px);
 }
 
@@ -749,12 +751,16 @@ body.cursor-active .cursor-dot {
   width: min(860px, 100%);
   max-width: 100%;
   min-width: 0;
-  max-height: min(72svh, 640px);
+  height: 100%;
+  max-height: none;
   margin: 0 auto;
   padding: clamp(14px, 2vw, 22px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  contain: layout paint;
   text-align: left;
   border: 1px solid rgba(246, 214, 146, 0.28);
   border-radius: 20px;
@@ -3620,7 +3626,8 @@ main,
   }
 
   .service-showcase {
-    max-height: min(68svh, 580px);
+    height: 100%;
+    max-height: none;
     transform: perspective(900px) rotateX(2deg) rotateY(-2deg);
   }
 
@@ -3640,8 +3647,8 @@ main,
   }
 
   .process-mini div {
-    grid-template-columns: repeat(5, minmax(68px, 1fr));
-    overflow-x: auto;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    overflow: visible;
   }
 }
 
@@ -3787,6 +3794,7 @@ main,
 
   .demo-popup {
     padding: 10px;
+    backdrop-filter: blur(12px);
   }
 
   .demo-popup__panel {
@@ -3795,6 +3803,7 @@ main,
     max-height: calc(100svh - 20px);
     border-radius: 14px;
     grid-template-rows: minmax(0, 1fr) 58px;
+    backdrop-filter: blur(14px);
   }
 
   .demo-slide {
@@ -3833,18 +3842,45 @@ main,
 
   .service-showcase {
     width: 100%;
-    max-height: min(64svh, 560px);
+    height: 100%;
+    max-height: none;
     gap: 10px;
     padding: 9px;
     border-radius: 14px;
     transform: none;
     overflow-x: hidden;
+    overflow-y: auto;
     scrollbar-width: none;
+    contain: layout paint;
   }
 
   .service-showcase::-webkit-scrollbar {
     width: 0;
     height: 0;
+  }
+
+  .service-showcase::before,
+  .demo-popup__panel::after {
+    display: none;
+  }
+
+  .demo-popup__panel::before {
+    animation: none;
+  }
+
+  .demo-popup__aura i,
+  .demo-popup__orb {
+    animation-play-state: paused;
+  }
+
+  .service-chips span,
+  .build-grid span,
+  .mini-pricing article,
+  .why-mini,
+  .process-mini,
+  .showcase-contact > div {
+    backdrop-filter: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 22px rgba(0, 0, 0, 0.14);
   }
 
   .showcase-hero {
@@ -4147,7 +4183,8 @@ main,
   }
 
   .service-showcase {
-    max-height: 56svh;
+    height: 100%;
+    max-height: none;
   }
 
   .showcase-device {
