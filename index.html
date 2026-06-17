@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="demo 5 is a futuristic luxury event and wedding planner demo website showcasing premium weddings, destination celebrations, corporate events, and cinematic event experiences."
+    />
+    <title>demo 5 | Futuristic Luxury Event & Wedding Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="loading">
+    <div class="luxury-loader" id="luxury-loader" aria-live="polite" aria-label="Preparing your luxury experience">
+      <div class="loader-particles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="loader-ring" aria-hidden="true"></div>
+      <strong>demo 5</strong>
+      <span>Preparing your luxury experience...</span>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="luxury-atmosphere" aria-hidden="true">
+      <span class="light-sheet sheet-one"></span>
+      <span class="light-sheet sheet-two"></span>
+      <span class="holo-line line-one"></span>
+      <span class="holo-line line-two"></span>
+    </div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="demo-popup is-slide-1" id="demo-popup" role="dialog" aria-modal="true" aria-hidden="true" aria-label="demo 5 welcome demo popup">
+      <div class="demo-popup__aura" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="demo-popup__orb orb-gold" aria-hidden="true"></div>
+      <div class="demo-popup__orb orb-blue" aria-hidden="true"></div>
+      <div class="demo-popup__panel" id="demo-popup-panel">
+        <button class="demo-popup__close" type="button" aria-label="Close popup" data-popup-close>
+          <span aria-hidden="true">X</span>
+        </button>
+
+        <div class="demo-popup__slides" aria-live="polite">
+          <section class="demo-slide is-active" data-popup-slide="0" aria-label="Demo purpose notice">
+            <div class="demo-slide__icon demo-icon-code" aria-hidden="true">
+              <span></span>
+            </div>
+            <p class="section-kicker">Welcome to demo 5</p>
+            <h2>This website is just for demo purpose</h2>
+            <p>
+              Explore the cinematic layout, luxury event styling, and smooth interactions as a polished
+              website concept created for presentation.
+            </p>
+          </section>
+
+          <section class="demo-slide" data-popup-slide="1" aria-label="Contact options">
+            <div class="demo-slide__icon demo-icon-orb" aria-hidden="true">
+              <span></span>
+            </div>
+            <p class="section-kicker">Like this experience?</p>
+            <h2>If you liked this website, contact us</h2>
+            <p>
+              Reach out through a quick social channel and start shaping a premium website presence
+              for your own business.
+            </p>
+            <div class="demo-socials" aria-label="Contact links">
+              <a
+                class="demo-social demo-social--whatsapp magnetic"
+                href="https://wa.me/919115116400"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact on WhatsApp"
+              >
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path d="M16 3.2A12.6 12.6 0 0 0 5.1 22.1L3.6 28.8l6.8-1.6A12.6 12.6 0 1 0 16 3.2Zm0 2.5a10.1 10.1 0 0 1 8.5 15.5 10.1 10.1 0 0 1-12.9 3.5l-.7-.3-3.8.9.9-3.8-.4-.7A10.1 10.1 0 0 1 16 5.7Zm-4.2 5.2c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.2 5 7.9 6.7 3.9 1.5 4.7 1.2 5.5 1.1.9-.1 2.7-1.1 3.1-2.1.4-1 .4-1.9.3-2.1-.1-.2-.4-.3-.9-.6l-3.1-1.5c-.4-.2-.7-.2-1 .2-.3.5-1.2 1.5-1.5 1.8-.3.3-.5.3-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.5.7-.8.2-.3.3-.5.5-.8.2-.3.1-.6 0-.8-.1-.2-1-2.6-1.4-3.5-.4-.9-.7-.8-1-.8h-1Z" />
+                </svg>
+              </a>
+              <a
+                class="demo-social demo-social--instagram magnetic"
+                href="https://www.instagram.com/gargx_19"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Instagram profile"
+              >
+                <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <path d="M10.4 3.8h11.2a6.6 6.6 0 0 1 6.6 6.6v11.2a6.6 6.6 0 0 1-6.6 6.6H10.4a6.6 6.6 0 0 1-6.6-6.6V10.4a6.6 6.6 0 0 1 6.6-6.6Zm0 2.5a4.1 4.1 0 0 0-4.1 4.1v11.2a4.1 4.1 0 0 0 4.1 4.1h11.2a4.1 4.1 0 0 0 4.1-4.1V10.4a4.1 4.1 0 0 0-4.1-4.1H10.4Zm5.6 4.5a5.2 5.2 0 1 1 0 10.4 5.2 5.2 0 0 1 0-10.4Zm0 2.5a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4Zm6-3.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" />
+                </svg>
+              </a>
+            </div>
+          </section>
+
+          <section class="demo-slide demo-slide--services" data-popup-slide="2" aria-label="Website development services">
+            <div class="service-showcase tilt-card">
+              <div class="showcase-hero">
+                <div>
+                  <p class="section-kicker">Building websites. Solving problems.</p>
+                  <h2>Krish Garg</h2>
+                  <strong>Web Developer</strong>
+                  <p>Professional Website Development Services for modern, fast, and responsive websites that help your business grow online.</p>
+                </div>
+                <div class="showcase-device" aria-hidden="true">
+                  <span>KG</span>
+                  <b>Clean Code<br />Creative Design.</b>
+                  <i></i>
+                </div>
+              </div>
+
+              <div class="service-chips" aria-label="Website qualities">
+                <span><i class="chip-fast"></i>Fast Performance</span>
+                <span><i class="chip-mobile"></i>Mobile Responsive</span>
+                <span><i class="chip-secure"></i>Secure & Reliable</span>
+              </div>
+
+              <div class="quote-banner">
+                <div>
+                  <span>Affordable pricing</span>
+                  <strong>Starting from Rs 10,000*</strong>
+                </div>
+                <p>The final price depends on the type, features, and requirements of the website.</p>
+              </div>
+
+              <div class="showcase-section-title">What I Can Build</div>
+              <div class="build-grid" aria-label="Website types">
+                <span>Business Websites</span>
+                <span>Portfolio Websites</span>
+                <span>Coaching & Education Websites</span>
+                <span>E-Commerce Websites</span>
+                <span>Restaurant Websites</span>
+                <span>Booking Websites</span>
+                <span>Custom Web Applications</span>
+              </div>
+
+              <div class="showcase-section-title">Pricing Packages</div>
+              <div class="mini-pricing">
+                <article>
+                  <h3>Starter Package</h3>
+                  <strong>Rs 9,999</strong>
+                  <ul>
+                    <li>Up to 5 Pages</li>
+                    <li>Mobile Responsive</li>
+                    <li>Contact Form</li>
+                    <li>Basic SEO</li>
+                    <li>Modern & Clean Design</li>
+                  </ul>
+                </article>
+                <article class="featured">
+                  <h3>Business Package</h3>
+                  <strong>Rs 14,999</strong>
+                  <ul>
+                    <li>Up to 10 Pages</li>
+                    <li>Modern UI/UX Design</li>
+                    <li>Admin Panel (Basic)</li>
+                    <li>Blog Integration</li>
+                    <li>Advanced SEO</li>
+                    <li>Priority Support</li>
+                  </ul>
+                </article>
+                <article>
+                  <h3>Custom Package</h3>
+                  <strong>Quote Based</strong>
+                  <ul>
+                    <li>E-commerce Functionality</li>
+                    <li>Booking Systems</li>
+                    <li>Dashboards & Admin Panels</li>
+                    <li>Web Applications</li>
+                    <li>API Integrations</li>
+                    <li>Custom Features as per Need</li>
+                    <li>Scalable & Secure Solutions</li>
+                  </ul>
+                </article>
+              </div>
+
+              <div class="showcase-lower">
+                <article class="why-mini">
+                  <h3>Why Choose Me?</h3>
+                  <ul>
+                    <li>Modern & Professional Design</li>
+                    <li>Mobile Responsive</li>
+                    <li>Fast Loading Speed</li>
+                    <li>SEO-Friendly Structure</li>
+                    <li>Secure & Clean Code</li>
+                    <li>Ongoing Support & Maintenance</li>
+                    <li>Affordable & Transparent Pricing</li>
+                  </ul>
+                </article>
+
+                <article class="process-mini">
+                  <h3>Development Process</h3>
+                  <div>
+                    <span><b>1</b>Discuss Requirements</span>
+                    <span><b>2</b>Design Approval</span>
+                    <span><b>3</b>Development</span>
+                    <span><b>4</b>Testing</span>
+                    <span><b>5</b>Delivery</span>
+                  </div>
+                  <p>We understand your needs, create the design, build with clean optimized code, test everything, and deliver with ongoing support.</p>
+                </article>
+              </div>
+
+              <div class="showcase-contact">
+                <div>
+                  <h3>Get a Free Quote</h3>
+                  <p>Share your requirements, website type, pages, features, design style, and reference websites.</p>
+                </div>
+                <div>
+                  <span>Contact Me</span>
+                  <strong>9115116400</strong>
+                  <p>Let's bring your ideas to life!</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="demo-popup__controls" aria-label="Popup navigation">
+          <button class="demo-arrow demo-arrow--prev" type="button" aria-label="Previous slide" data-popup-prev>
+            <span aria-hidden="true">&lt;</span>
+          </button>
+          <div class="demo-dots" aria-hidden="true">
+            <span class="is-active"></span>
+            <span></span>
+            <span></span>
+          </div>
+          <button class="demo-arrow demo-arrow--next" type="button" aria-label="Next slide" data-popup-next>
+            <span aria-hidden="true">&gt;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <a class="logo magnetic" href="#home" aria-label="demo 5 home">
+        <span>demo 5</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#process">Process</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle magnetic" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#process">Process</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <main>
+      <section class="hero section-panel" id="home" aria-labelledby="hero-title">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="spotlight spotlight-one" aria-hidden="true"></div>
+        <div class="spotlight spotlight-two" aria-hidden="true"></div>
+        <div class="petal-field" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="hero-objects" aria-hidden="true">
+          <div class="lux-object floating-ring parallax-object scroll-3d" data-depth="18" data-scroll data-scroll-range="160">
+            <span></span>
+          </div>
+          <div class="lux-object floral-arch parallax-object scroll-3d" data-depth="8" data-scroll data-scroll-range="-120">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="lux-object floating-card parallax-object scroll-3d" data-depth="-12" data-scroll data-scroll-range="-95">
+            <span>Save the date</span>
+            <strong>Celestial Gala</strong>
+          </div>
+          <div class="lux-object floating-glasses parallax-object scroll-3d" data-depth="10" data-scroll data-scroll-range="120">
+            <span></span><span></span>
+          </div>
+          <div class="lux-object floating-calendar parallax-object scroll-3d" data-depth="-16" data-scroll data-scroll-range="-140">
+            <b>24</b>
+          </div>
+          <div class="lux-object floating-heart parallax-object scroll-3d" data-depth="14" data-scroll data-scroll-range="100"></div>
+          <div class="lux-object floating-lens parallax-object scroll-3d" data-depth="-9" data-scroll data-scroll-range="-110"></div>
+          <div class="lux-object floating-gift parallax-object scroll-3d" data-depth="11" data-scroll data-scroll-range="90"></div>
+        </div>
+
+        <div class="hero-content content-shell">
+          <p class="section-kicker reveal" data-scroll>Futuristic luxury wedding and event studio</p>
+          <h1 id="hero-title" class="hero-title" aria-label="Designing tomorrow's luxury events today">
+            <span class="word">Designing</span>
+            <span class="word">Tomorrow's</span>
+            <span class="word gradient-word">Luxury</span>
+            <span class="word">Events</span>
+            <span class="word">Today</span>
+          </h1>
+          <p class="hero-copy reveal" data-scroll>
+            demo 5 transforms weddings, celebrations, and corporate experiences into unforgettable
+            luxury moments with futuristic design, flawless planning, and cinematic execution.
+          </p>
+          <div class="hero-actions reveal" data-scroll>
+            <a class="btn btn-primary magnetic shine" href="#contact">Plan Your Event</a>
+            <a class="btn btn-secondary magnetic" href="#experiences">Explore Experiences</a>
+          </div>
+        </div>
+
+        <aside class="hero-stats glass-panel reveal" data-scroll data-scroll-range="85" aria-label="Event highlights">
+          <div>
+            <strong>250+</strong>
+            <span>Events Designed</span>
+          </div>
+          <div>
+            <strong>40+</strong>
+            <span>Destination Concepts</span>
+          </div>
+          <div>
+            <strong>98%</strong>
+            <span>Demo Satisfaction</span>
+          </div>
+        </aside>
+
+        <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
+          <span></span>
+        </a>
+      </section>
+
+      <section class="about section-panel" id="about" aria-labelledby="about-title">
+        <div class="content-shell split-grid">
+          <div class="section-copy">
+            <p class="section-kicker reveal" data-scroll>About demo 5</p>
+            <h2 id="about-title" class="section-title reveal" data-scroll>Luxury celebration design with a cinematic planning system.</h2>
+            <p class="section-text reveal" data-scroll>
+              demo 5 is a futuristic luxury event and wedding planning studio built for unforgettable celebrations.
+              We blend emotional storytelling, premium decor, advanced event technology, luxury vendor coordination,
+              and flawless execution to create celebrations that feel personal, cinematic, and timeless.
+            </p>
+            <div class="badge-cloud reveal" data-scroll data-scroll-range="70" aria-label="Specialties">
+              <span>Luxury Planning</span>
+              <span>Destination Weddings</span>
+              <span>Premium Decor</span>
+              <span>Guest Experience</span>
+              <span>End-to-End Execution</span>
+              <span>Cinematic Styling</span>
+            </div>
+          </div>
+
+          <div class="about-visual reveal" data-scroll data-scroll-range="-120">
+            <div class="image-stack tilt-card">
+              <figure class="image-panel panel-large">
+                <img
+                  src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1100&q=85"
+                  alt="Luxury event venue prepared for a formal evening celebration"
+                />
+              </figure>
+              <figure class="image-panel panel-small">
+                <img
+                  src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=85"
+                  alt="Elegant wedding table setting with floral decor and candles"
+                />
+              </figure>
+              <div class="stage-model" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="checklist-panel" aria-hidden="true">
+                <b>Guest flow</b>
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services section-panel" id="services" aria-labelledby="services-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Services</p>
+            <h2 id="services-title" class="section-title reveal" data-scroll>End-to-end planning for celebrations that feel designed, not assembled.</h2>
+          </div>
+          <div class="services-grid">
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-ring" aria-hidden="true"></span>
+              <h3>Wedding Planning</h3>
+              <p>Complete wedding planning from vision to final celebration, including themes, timelines, vendors, decor, guest flow, and premium event execution.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-globe" aria-hidden="true"></span>
+              <h3>Destination Weddings</h3>
+              <p>Luxury destination celebrations with venue coordination, travel planning, styling, hospitality, and multi-day experience management.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-panel" aria-hidden="true"></span>
+              <h3>Corporate Events</h3>
+              <p>Futuristic corporate galas, launches, award nights, and brand experiences designed with precision and premium production.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-flower" aria-hidden="true"></span>
+              <h3>Engagement & Reception Decor</h3>
+              <p>Elegant ceremonies and reception nights with floral architecture, table styling, and layered lighting.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-cake" aria-hidden="true"></span>
+              <h3>Birthday & Private Parties</h3>
+              <p>Personal celebrations with curated themes, immersive styling, premium entertainment, and smooth guest flow.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-venue" aria-hidden="true"></span>
+              <h3>Luxury Venue Styling</h3>
+              <p>Spatial design, lounges, stage focal points, entrances, installations, and couture-inspired event ambience.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-lens" aria-hidden="true"></span>
+              <h3>Photography & Cinematography</h3>
+              <p>Visual direction for films, portraits, reels, and editorial coverage that preserves every crafted detail.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-spotlight" aria-hidden="true"></span>
+              <h3>Stage, Lighting & Sound Design</h3>
+              <p>Stage concepts, production cues, immersive lighting, audio planning, and seamless technical show flow.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-heart" aria-hidden="true"></span>
+              <h3>Guest Experience Management</h3>
+              <p>Arrival rituals, seating logic, hospitality cues, gifting, and comfort details shaped for smooth celebration flow.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-invite" aria-hidden="true"></span>
+              <h3>Invitation & RSVP Design</h3>
+              <p>Premium invitation concepts, RSVP journeys, welcome notes, itinerary details, and digital guest touchpoints.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-star" aria-hidden="true"></span>
+              <h3>Celebrity-Style Event Management</h3>
+              <p>Arrival moments, privacy-aware guest movement, performance cues, and a red-carpet level of coordination.</p>
+            </article>
+            <article class="service-card tilt-card reveal" data-scroll>
+              <span class="mini-object mini-crown" aria-hidden="true"></span>
+              <h3>Complete Event Execution</h3>
+              <p>Run-of-show management, team coordination, final styling checks, and premium finishing from first guest to finale.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="experiences section-panel" id="experiences" aria-labelledby="experiences-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Signature Experiences</p>
+            <h2 id="experiences-title" class="section-title reveal" data-scroll>Every celebration is designed as a visual story, crafted with luxury, emotion, and flawless attention to detail.</h2>
+          </div>
+          <div class="experience-grid">
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-ring" aria-hidden="true"></i>
+              <span>Wedding</span>
+              <h3>Royal Palace Wedding</h3>
+              <p>Grand entries, layered florals, candlelit dining, and ceremonial detail.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-shell" aria-hidden="true"></i>
+              <span>Destination</span>
+              <h3>Beach Destination Wedding</h3>
+              <p>Sunset ceremonies, private dinners, travel flow, and oceanfront styling.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-panel" aria-hidden="true"></i>
+              <span>Corporate</span>
+              <h3>Futuristic Corporate Gala</h3>
+              <p>Immersive stagecraft, premium hospitality, and cinematic brand moments.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-cake" aria-hidden="true"></i>
+              <span>Private</span>
+              <h3>Luxury Birthday Celebration</h3>
+              <p>Personal themes, statement dessert moments, and elevated entertainment.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-glass" aria-hidden="true"></i>
+              <span>Reception</span>
+              <h3>Grand Reception Night</h3>
+              <p>Stage reveals, champagne service, music flow, and showpiece decor.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-flower" aria-hidden="true"></i>
+              <span>Garden</span>
+              <h3>Intimate Garden Ceremony</h3>
+              <p>Organic florals, soft seating, ambient lighting, and private vows.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1496843916299-590492c751f4?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-candle" aria-hidden="true"></i>
+              <span>Anniversary</span>
+              <h3>Luxury Anniversary Dinner</h3>
+              <p>Private dining, candlelight, music direction, and details styled with emotion.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+            <article class="experience-card reveal" data-scroll style="--image: url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&q=85')">
+              <i class="card-object object-mic" aria-hidden="true"></i>
+              <span>Launch</span>
+              <h3>Premium Brand Launch</h3>
+              <p>Product reveal moments, guest hospitality, media flow, and polished stagecraft.</p>
+              <a class="text-link" href="#contact">Request concept</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="process section-panel" id="process" aria-labelledby="process-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Event journey</p>
+            <h2 id="process-title" class="section-title reveal" data-scroll>A precise planning path from first vision to final applause.</h2>
+          </div>
+          <div class="timeline" data-scroll aria-label="Event planning process">
+            <div class="timeline-progress" aria-hidden="true"></div>
+            <article class="timeline-step reveal" data-scroll>
+              <span>01</span>
+              <h3>Vision Discovery</h3>
+              <p>We understand your occasion, style, guest profile, budget range, and dream experience.</p>
+            </article>
+            <article class="timeline-step reveal" data-scroll>
+              <span>02</span>
+              <h3>Concept & Moodboard</h3>
+              <p>We create a visual direction with colors, decor, lighting, themes, and cinematic styling.</p>
+            </article>
+            <article class="timeline-step reveal" data-scroll>
+              <span>03</span>
+              <h3>Venue & Vendor Planning</h3>
+              <p>We coordinate venue, vendors, decor teams, artists, hospitality, and event partners.</p>
+            </article>
+            <article class="timeline-step reveal" data-scroll>
+              <span>04</span>
+              <h3>Design & Decor Production</h3>
+              <p>We transform the concept into stage, floral, lighting, seating, and luxury ambience.</p>
+            </article>
+            <article class="timeline-step reveal" data-scroll>
+              <span>05</span>
+              <h3>Guest Experience Management</h3>
+              <p>We plan smooth entries, seating, hospitality, flow, and personalized guest moments.</p>
+            </article>
+            <article class="timeline-step reveal" data-scroll>
+              <span>06</span>
+              <h3>Final Event Execution</h3>
+              <p>We manage the event day with precision, timing, coordination, and premium finishing.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery section-panel" id="gallery" aria-labelledby="gallery-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Portfolio gallery</p>
+            <h2 id="gallery-title" class="section-title reveal" data-scroll>Visual atmospheres for weddings, galas, private parties, destination events, and refined venues.</h2>
+          </div>
+          <div class="filter-bar reveal" data-scroll role="list" aria-label="Gallery filters">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="weddings">Weddings</button>
+            <button class="filter-btn" type="button" data-filter="corporate">Corporate Events</button>
+            <button class="filter-btn" type="button" data-filter="birthdays">Birthdays</button>
+            <button class="filter-btn" type="button" data-filter="decor">Decor</button>
+            <button class="filter-btn" type="button" data-filter="venues">Luxury Venues</button>
+            <button class="filter-btn" type="button" data-filter="receptions">Receptions</button>
+            <button class="filter-btn" type="button" data-filter="destination">Destination Events</button>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-item reveal" data-scroll data-category="weddings" data-title="Pearl aisle wedding" data-caption="A luminous ceremony aisle with floral detailing and soft champagne light.">
+              <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85" alt="Elegant wedding ceremony aisle" loading="lazy" />
+              <figcaption><span>Weddings</span><strong>Pearl aisle wedding</strong></figcaption>
+            </figure>
+            <figure class="gallery-item tall reveal" data-scroll data-category="decor" data-title="Candlelit floral table" data-caption="Layered table styling with candles, blooms, linen texture, and warm metallic detail.">
+              <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=85" alt="Wedding floral table decor" loading="lazy" />
+              <figcaption><span>Decor</span><strong>Candlelit floral table</strong></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-scroll data-category="corporate" data-title="Immersive brand gala" data-caption="A high-production corporate gala environment with stage lighting and guest energy.">
+              <img src="https://images.unsplash.com/photo-1472653431158-6364773b2a56?auto=format&fit=crop&w=900&q=85" alt="Corporate event stage and audience" loading="lazy" />
+              <figcaption><span>Corporate</span><strong>Immersive brand gala</strong></figcaption>
+            </figure>
+            <figure class="gallery-item wide reveal" data-scroll data-category="venues" data-title="Midnight ballroom" data-caption="A formal venue concept with rich lighting, reflection, and luxury arrival atmosphere.">
+              <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85" alt="Luxury ballroom venue" loading="lazy" />
+              <figcaption><span>Luxury Venues</span><strong>Midnight ballroom</strong></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-scroll data-category="birthdays" data-title="Private birthday salon" data-caption="An intimate celebration with sculptural balloons, dessert styling, and lounge energy.">
+              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=85" alt="Luxury birthday celebration with balloons" loading="lazy" />
+              <figcaption><span>Birthdays</span><strong>Private birthday salon</strong></figcaption>
+            </figure>
+            <figure class="gallery-item tall reveal" data-scroll data-category="receptions" data-title="Reception under chandeliers" data-caption="A grand reception night with crystal lighting and an elegant dining plan.">
+              <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=85" alt="Reception hall with chandeliers" loading="lazy" />
+              <figcaption><span>Receptions</span><strong>Reception under chandeliers</strong></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-scroll data-category="decor" data-title="Rose gold lounge" data-caption="A soft lounge concept with metallic accents, drapery, and an editorial seating moment.">
+              <img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=900&q=85" alt="Luxury event lounge seating" loading="lazy" />
+              <figcaption><span>Decor</span><strong>Rose gold lounge</strong></figcaption>
+            </figure>
+            <figure class="gallery-item reveal" data-scroll data-category="destination" data-title="Destination vows" data-caption="A destination wedding moment shaped with clean scenery and warm ceremony detail.">
+              <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=900&q=85" alt="Outdoor destination wedding ceremony" loading="lazy" />
+              <figcaption><span>Destination Events</span><strong>Destination vows</strong></figcaption>
+            </figure>
+            <figure class="gallery-item wide reveal" data-scroll data-category="destination" data-title="Coastal welcome dinner" data-caption="A destination welcome dinner with soft venue lighting and refined travel hospitality.">
+              <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1200&q=85" alt="Destination event dinner setting" loading="lazy" />
+              <figcaption><span>Destination Events</span><strong>Coastal welcome dinner</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats section-panel" id="stats" aria-labelledby="stats-title">
+        <div class="content-shell">
+          <div class="section-heading compact">
+            <p class="section-kicker reveal" data-scroll>Luxury numbers</p>
+            <h2 id="stats-title" class="section-title reveal" data-scroll>Demo metrics styled for premium confidence.</h2>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card reveal" data-scroll>
+              <strong data-counter="250" data-suffix="+">0</strong>
+              <span>Events Designed</span>
+            </article>
+            <article class="stat-card reveal" data-scroll>
+              <strong data-counter="120" data-suffix="+">0</strong>
+              <span>Luxury Weddings</span>
+            </article>
+            <article class="stat-card reveal" data-scroll>
+              <strong data-counter="40" data-suffix="+">0</strong>
+              <span>Destination Events</span>
+            </article>
+            <article class="stat-card reveal" data-scroll>
+              <strong data-counter="98" data-suffix="%">0</strong>
+              <span>Happy Clients</span>
+            </article>
+            <article class="stat-card reveal" data-scroll>
+              <strong data-counter="15" data-suffix="+">0</strong>
+              <span>Cities Covered</span>
+            </article>
+            <article class="stat-card reveal" data-scroll>
+              <strong data-counter="500" data-suffix="K+">0</strong>
+              <span>Guest Moments Created</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="why section-panel" id="why" aria-labelledby="why-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Why choose demo 5</p>
+            <h2 id="why-title" class="section-title reveal" data-scroll>Every detail crafted beautifully, from the first sketch to the last guest departure.</h2>
+          </div>
+          <div class="why-layout">
+            <div class="why-list reveal" data-scroll data-scroll-range="90">
+              <span>Personalized Event Concepts</span>
+              <span>Luxury Vendor Network</span>
+              <span>Futuristic Visual Planning</span>
+              <span>Smooth Guest Experience</span>
+            </div>
+            <div class="orb-wrap reveal" data-scroll data-scroll-range="-120" aria-hidden="true">
+              <div class="event-orb">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="crown-ornament"></div>
+              <div class="hologram-list">
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="why-list reveal" data-scroll data-scroll-range="-90">
+              <span>End-to-End Management</span>
+              <span>Premium Decor & Styling</span>
+              <span>On-Time Execution</span>
+              <span>Cinematic Event Detailing</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials section-panel" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Client impressions</p>
+            <h2 id="testimonials-title" class="section-title reveal" data-scroll>Warm, realistic notes from premium celebration concepts.</h2>
+          </div>
+          <div class="testimonial-shell reveal" data-scroll>
+            <button class="carousel-btn prev" type="button" aria-label="Previous testimonial"><span></span></button>
+            <div class="testimonial-viewport">
+              <div class="testimonial-track">
+                <article class="testimonial-card">
+                  <div class="stars" aria-label="5 star rating">*****</div>
+                  <p>"demo 5 turned our wedding into a dream experience. Every detail felt premium, personal, and beautifully managed."</p>
+                  <div class="client">
+                    <span>AR</span>
+                    <strong>Aanya & Rohan</strong>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="stars" aria-label="5 star rating">*****</div>
+                  <p>"The decor, lighting, guest flow, and execution felt flawless. It looked like a luxury movie set."</p>
+                  <div class="client">
+                    <span>MK</span>
+                    <strong>Meera Kapoor</strong>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="stars" aria-label="5 star rating">*****</div>
+                  <p>"Our corporate gala needed to feel futuristic and refined. The concept experience was polished from every angle."</p>
+                  <div class="client">
+                    <span>AM</span>
+                    <strong>Arjun Malhotra</strong>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="stars" aria-label="5 star rating">*****</div>
+                  <p>"The reception design had emotion, drama, and calm coordination. Guests still talk about the entrance moment."</p>
+                  <div class="client">
+                    <span>SK</span>
+                    <strong>Simran & Kabir</strong>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="stars" aria-label="5 star rating">*****</div>
+                  <p>"The anniversary dinner felt intimate, elegant, and cinematic. Every detail had a quiet luxury to it."</p>
+                  <div class="client">
+                    <span>RM</span>
+                    <strong>Rhea Malhotra</strong>
+                  </div>
+                </article>
+                <article class="testimonial-card">
+                  <div class="stars" aria-label="5 star rating">*****</div>
+                  <p>"Our destination celebration felt calm and beautifully coordinated, from guest arrivals to the final evening."</p>
+                  <div class="client">
+                    <span>KI</span>
+                    <strong>Karan & Ishita</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <button class="carousel-btn next" type="button" aria-label="Next testimonial"><span></span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="packages section-panel" id="packages" aria-labelledby="packages-title">
+        <div class="content-shell">
+          <div class="section-heading">
+            <p class="section-kicker reveal" data-scroll>Packages</p>
+            <h2 id="packages-title" class="section-title reveal" data-scroll>Luxury membership-style plans for celebrations of every scale.</h2>
+          </div>
+          <div class="packages-grid">
+            <article class="package-card reveal" data-scroll>
+              <h3>Essential Event</h3>
+              <p>Focused planning support for elegant smaller occasions.</p>
+              <strong>Custom Quote</strong>
+              <ul>
+                <li>Basic event planning support</li>
+                <li>Vendor coordination</li>
+                <li>Event day management</li>
+                <li>Decor guidance</li>
+                <li>Timeline assistance</li>
+              </ul>
+              <a class="btn btn-secondary magnetic" href="#contact">Start Inquiry</a>
+            </article>
+            <article class="package-card reveal" data-scroll>
+              <h3>Premium Wedding</h3>
+              <p>Complete wedding planning with refined styling and guest care.</p>
+              <strong>Custom Quote</strong>
+              <ul>
+                <li>Complete wedding planning</li>
+                <li>Theme and decor concept</li>
+                <li>Guest coordination</li>
+                <li>Photography and entertainment support</li>
+                <li>Event day execution</li>
+              </ul>
+              <a class="btn btn-secondary magnetic" href="#contact">Start Inquiry</a>
+            </article>
+            <article class="package-card featured reveal" data-scroll>
+              <span class="featured-tag">Best value</span>
+              <h3>Luxury Signature</h3>
+              <p>Full event design for premium multi-moment celebrations.</p>
+              <strong>Custom Quote</strong>
+              <ul>
+                <li>Full luxury event design</li>
+                <li>Premium decor styling</li>
+                <li>Multi-day planning</li>
+                <li>Guest experience design</li>
+                <li>Cinematic event management</li>
+                <li>Dedicated coordination team</li>
+              </ul>
+              <a class="btn btn-primary magnetic shine" href="#contact">Start Inquiry</a>
+            </article>
+            <article class="package-card reveal" data-scroll>
+              <h3>Destination Elite</h3>
+              <p>Complete destination planning with hospitality and styling.</p>
+              <strong>Custom Quote</strong>
+              <ul>
+                <li>Destination venue planning</li>
+                <li>Travel and hospitality coordination</li>
+                <li>Luxury styling</li>
+                <li>Multi-day itinerary</li>
+                <li>Vendor and guest management</li>
+                <li>Complete destination execution</li>
+              </ul>
+              <a class="btn btn-secondary magnetic" href="#contact">Start Inquiry</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section-panel" id="contact" aria-labelledby="contact-title">
+        <div class="content-shell contact-grid">
+          <div class="section-copy">
+            <p class="section-kicker reveal" data-scroll>Booking studio</p>
+            <h2 id="contact-title" class="section-title reveal" data-scroll>Start Planning Your Dream Event</h2>
+            <p class="section-text reveal" data-scroll>
+              Tell us your vision and demo 5 will shape it into a premium celebration experience.
+              Your vision, styled with luxury, begins with a calm and beautifully guided inquiry.
+            </p>
+            <div class="contact-objects reveal" data-scroll data-scroll-range="-120" aria-hidden="true">
+              <div class="floating-calendar large"><b>18</b></div>
+              <div class="floating-ring small"><span></span></div>
+              <div class="floating-card small-card"><strong>Invitation</strong></div>
+              <div class="floating-ribbon"></div>
+            </div>
+          </div>
+
+          <form class="booking-form glass-panel reveal" data-scroll id="booking-form" novalidate>
+            <div class="form-row">
+              <label>
+                <span>Full Name</span>
+                <input type="text" name="name" autocomplete="name" required />
+              </label>
+              <label>
+                <span>Phone Number</span>
+                <input type="tel" name="phone" autocomplete="tel" required />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" autocomplete="email" required />
+              </label>
+              <label>
+                <span>Event Type</span>
+                <select name="eventType" required>
+                  <option value="">Select event</option>
+                  <option>Wedding</option>
+                  <option>Engagement</option>
+                  <option>Reception</option>
+                  <option>Corporate Event</option>
+                  <option>Birthday Party</option>
+                  <option>Anniversary</option>
+                  <option>Destination Event</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Event Date</span>
+                <input type="date" name="eventDate" required />
+              </label>
+              <label>
+                <span>Guest Count</span>
+                <input type="number" name="guestCount" min="1" max="10000" required />
+              </label>
+            </div>
+            <label>
+              <span>City / Venue Location</span>
+              <input type="text" name="location" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+            <p class="form-message" id="form-message" aria-live="polite"></p>
+            <button class="btn btn-primary magnetic shine" type="submit">Start Planning My Event</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="content-shell footer-grid">
+        <div>
+          <a class="logo footer-logo" href="#home"><span>demo 5</span></a>
+          <p>
+            Futuristic luxury celebration design for weddings, destination experiences, corporate galas,
+            and private occasions.
+          </p>
+        </div>
+        <div>
+          <h3>Quick links</h3>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#packages">Packages</a>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <a href="#services">Wedding Planning</a>
+          <a href="#services">Corporate Events</a>
+          <a href="#services">Destination Weddings</a>
+          <a href="#services">Venue Styling</a>
+        </div>
+        <div>
+          <h3>Newsletter</h3>
+          <form class="newsletter-form">
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <input id="newsletter-email" type="email" placeholder="Email address" />
+            <button type="submit" aria-label="Join newsletter"><span></span></button>
+          </form>
+          <div class="socials" aria-label="Social links">
+            <a href="#home" aria-label="Instagram"><span>IG</span></a>
+            <a href="#home" aria-label="Pinterest"><span>PI</span></a>
+            <a href="#home" aria-label="LinkedIn"><span>IN</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="copyright">Copyright 2026 demo 5. Demo website concept.</p>
+    </footer>
+
+    <div class="quick-actions" id="quick-actions">
+      <button class="quick-toggle magnetic" type="button" aria-label="Open quick actions" aria-expanded="false">
+        <span></span>
+      </button>
+      <div class="quick-menu" aria-hidden="true">
+        <a href="#contact"><i class="quick-icon icon-book" aria-hidden="true"></i>Book Consultation</a>
+        <a href="#packages"><i class="quick-icon icon-package" aria-hidden="true"></i>View Packages</a>
+        <button type="button" data-scroll-top><i class="quick-icon icon-top" aria-hidden="true"></i>Scroll to Top</button>
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery image preview">
+      <button class="lightbox-close" type="button" aria-label="Close gallery preview"></button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption>
+          <strong></strong>
+          <span></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
